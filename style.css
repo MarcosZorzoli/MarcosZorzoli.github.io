@@ -1,36 +1,305 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=New+Rocker&display=swap');
+
+/* ==============================
+   PALETA GENERAL
+============================== */
+
+:root {
+    --bg-main: #17191c;
+    --bg-secondary: #22262a;
+    --bg-card: #292e32;
+    --color-text: #e9e3d8;
+    --color-muted: #aaa9a3;
+    --color-accent: #d87942;
+    --color-accent-hover: #f0945b;
+    --color-border: #3b4044;
+}
+
+/* ==============================
+   CUERPO Y TIPOGRAFÍA
+============================== */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
 body {
-    background-color: rgb(148, 148, 148);
-    color: rgb(0, 0, 0);
+    background-color: var(--bg-main);
+    color: var(--color-text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.7;
+    padding-top: 65px;
 }
-.Formulario{
-    width: 55%;
-    height: 100%;
-    display: block;
-    justify-content:space-around;
-    justify-items: center;
-    align-items: flex-start;
 
-    width: 250px;
-    margin: 50px auto;
-    max-height: 410px;
-    padding: 30px;
-
-    background-color: white;
-    border-radius: 12px;
-
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-
-    color: #333;
+h1, h2, h3, h4,
+.navbar-brand {
+    font-family: 'New Rocker', cursive;
+    color: var(--color-text);
+    letter-spacing: 1px;
 }
-.Formulario textarea{
-    resize: none;
+
+h1 {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+}
+
+h2 {
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    margin-bottom: 25px;
+}
+
+p {
+    color: var(--color-muted);
+}
+
+a {
+    color: var(--color-accent);
+    transition: color 0.25s ease;
+}
+
+a:hover {
+    color: var(--color-accent-hover);
+}
+
+/* ==============================
+   BARRA DE NAVEGACIÓN
+============================== */
+
+.navbar {
+    background-color: rgba(23, 25, 28, 0.95) !important;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-border);
+    padding: 12px 5%;
+}
+
+.navbar-brand {
+    color: var(--color-accent) !important;
+    font-size: 1.7rem;
+}
+
+.navbar .nav-link {
+    color: var(--color-text) !important;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+    color: var(--color-accent) !important;
+}
+
+.navbar-toggler {
+    border-color: var(--color-border);
+}
+
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+
+.dropdown-menu {
+    background-color: var(--bg-card);
+    border: 1px solid var(--color-border);
+}
+
+.dropdown-item {
+    color: var(--color-text);
+}
+
+.dropdown-item:hover {
+    background-color: var(--bg-secondary);
+    color: var(--color-accent);
+}
+
+/* ==============================
+   SECCIONES Y CONTENEDORES
+============================== */
+
+section {
+    padding-top: 45px;
+    padding-bottom: 45px;
+}
+
+.container {
+    max-width: 1140px;
+}
+
+hr {
+    border-color: var(--color-border);
+    opacity: 1;
+}
+
+/* ==============================
+   IMÁGENES Y CONTENIDO VISUAL
+============================== */
+
+img {
+    max-width: 100%;
     height: auto;
 }
-.Formulario input{
-    height: auto;
+
+img:not(.Logos) {
+    border-radius: 8px;
 }
-.Logos{
+
+.Logos {
     width: 15%;
     height: auto;
-        
+    transition: transform 0.3s ease;
+}
+
+.Logos:hover {
+    transform: scale(1.08);
+}
+
+/* ==============================
+   TARJETAS Y ELEMENTOS BOOTSTRAP
+============================== */
+
+.card {
+    background-color: var(--bg-card);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-accent);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.card-body {
+    color: var(--color-text);
+}
+
+/* ==============================
+   BOTONES
+============================== */
+
+.btn {
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.btn-primary {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #17191c;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+    color: #17191c;
+    transform: translateY(-2px);
+}
+
+/* ==============================
+   FORMULARIO DE CONTACTO
+============================== */
+
+.Formulario {
+    width: min(90%, 420px);
+    height: auto;
+    max-height: none;
+    margin: 50px auto;
+    padding: 30px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    color: var(--color-text);
+}
+
+.Formulario input,
+.Formulario textarea {
+    width: 100%;
+    height: auto;
+    padding: 10px;
+    margin-bottom: 12px;
+    background-color: var(--bg-secondary);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+}
+
+.Formulario input:focus,
+.Formulario textarea:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(216, 121, 66, 0.15);
+}
+
+.Formulario textarea {
+    resize: vertical;
+}
+
+/* ==============================
+   VIDEOS E IFRAMES
+============================== */
+
+iframe {
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+/* ==============================
+   SELECCIÓN Y SCROLL
+============================== */
+
+::selection {
+    background-color: var(--color-accent);
+    color: #17191c;
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 768px) {
+
+    body {
+        padding-top: 60px;
+    }
+
+    section {
+        padding-top: 30px;
+        padding-bottom: 30px;
+    }
+
+    .navbar {
+        padding: 10px 4%;
+    }
+
+    .Logos {
+        width: 25%;
+    }
+
+    .Formulario {
+        width: 90%;
+        padding: 22px;
+    }
+
+    h1 {
+        font-size: 2.2rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
 }
